@@ -1,0 +1,25 @@
+:root {
+  --bg-main: #0A0F1E;
+  --surface: #121A30;
+  --primary-coral: #F5B82E;
+  --primary-coral-hover: #FFD166;
+  --solid-dim: #F59E0B;
+  --solid-dim-soft: rgba(245, 158, 11, 0.18);
+  --ghost-dim: #8B5CF6;
+  --ghost-dim-soft: rgba(139, 92, 246, 0.22);
+  --mint-energy: #10B981;
+  --sunshine-yellow: #FFD166;
+  --text-dark: #F8FAFC;
+  --text-muted: #94A3B8;
+  --border-light: rgba(245, 184, 46, 0.24);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --transition: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+

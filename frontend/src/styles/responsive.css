@@ -1,0 +1,25 @@
+@media (max-width: 860px) {
+  .menu-card {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+
+  .top-nav {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .menu-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .touch-controls {
+    display: flex;
+  }
+}
+

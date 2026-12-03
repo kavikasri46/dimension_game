@@ -1,0 +1,98 @@
+.game-wrapper {
+  width: 100%;
+  max-width: 1060px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.game-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.hud-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hud-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.hud-dim-badge {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 800;
+  transition: all var(--transition);
+}
+
+.hud-dim-badge.solid {
+  background: var(--solid-dim-soft);
+  color: #a86804;
+  border: 1px solid var(--solid-dim);
+}
+
+.hud-dim-badge.ghost {
+  background: var(--ghost-dim-soft);
+  color: #5b3bb8;
+  border: 1px solid var(--ghost-dim);
+}
+
+.canvas-frame {
+  position: relative;
+  background: var(--surface);
+  border: 2px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  aspect-ratio: 16 / 9;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.touch-controls {
+  display: none;
+  justify-content: space-between;
+  padding: 8px 4px;
+  gap: 12px;
+}
+
+.touch-pad {
+  display: flex;
+  gap: 10px;
+}
+
+.touch-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-card);
+  font-weight: 800;
+  color: var(--text-dark);
+  display: grid;
+  place-items: center;
+  user-select: none;
+}
+

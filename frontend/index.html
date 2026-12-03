@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phase Platform – The Lost Dimensions (G0039)</title>
+  <link rel="stylesheet" href="/src/styles/tokens.css" />
+  <link rel="stylesheet" href="/src/styles/global.css" />
+  <link rel="stylesheet" href="/src/styles/layout.css" />
+  <link rel="stylesheet" href="/src/styles/menu.css" />
+  <link rel="stylesheet" href="/src/styles/game.css" />
+  <link rel="stylesheet" href="/src/styles/components.css" />
+  <link rel="stylesheet" href="/src/styles/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- MAIN MENU OVERLAY -->
+    <section id="view-menu" class="aaa-menu-screen">
+      <canvas id="menu-canvas" class="menu-bg-canvas"></canvas>
+
+      <div class="menu-hud-top">
+        <div class="hud-pill-box">
+          <div class="zyro-avatar">Z</div>
+          <div>
+            <div class="hud-label">ZYRO • LVL <span id="menu-player-level">1</span></div>
+            <div class="hud-hearts">♥ ♥ ♥</div>
+          </div>
+        </div>
+        <div class="hud-pill-box">
+          <span class="hud-label">💎 <span id="menu-crystals">0</span></span>
+          <button id="btn-sound-toggle" class="btn-icon" title="Toggle Sound">🔊</button>
+          <button id="btn-fullscreen" class="btn-icon" title="Fullscreen">⛶</button>
+          <button id="btn-open-auth" class="btn-bevel btn-sm">Account</button>
+        </div>
+      </div>
+
+      <div class="menu-center-stack">
+        <div class="logo-crystal">◆</div>
+        <h1 class="aaa-logo">PHASE PLATFORM</h1>
+        <div class="aaa-subtitle">THE LOST DIMENSIONS</div>
+
+        <nav class="aaa-btn-list">
+          <button id="btn-new-game" class="btn-bevel btn-start">▶ START GAME</button>
+          <button id="btn-continue" class="btn-bevel">↻ CONTINUE</button>
+          <button id="btn-level-select" class="btn-bevel">☰ LEVEL SELECT</button>
+          <button id="btn-how-to-play" class="btn-bevel">? HOW TO PLAY</button>
+          <button id="btn-settings" class="btn-bevel">⚙ SETTINGS</button>
+          <button id="btn-credits" class="btn-bevel">★ CREDITS</button>
+          <button id="btn-exit-game" class="btn-bevel btn-exit">✕ EXIT</button>
+        </nav>
+      </div>
+
+      <div class="menu-hud-bottom">
+        <div>Explore • Solve • Defeat<br /><strong>Restore the Universe</strong></div>
+        <div style="text-align:right">5 Levels • 10 Phases<br /><strong>An Epic 2D Adventure</strong></div>
+      </div>
+    </section>
+
+    <!-- LEVEL SELECTION -->
+    <section id="view-levels" class="main-stage hidden"></section>
+
+    <!-- GAMEPLAY VIEW -->
+    <section id="view-game" class="main-stage hidden">
+      <div class="game-wrapper">
+        <div class="game-hud">
+          <div class="hud-group">
+            <span class="hud-stat" id="hud-level">L1 • P1</span>
+            <span class="hud-stat" id="hud-health">HP: 3/3</span>
+            <span class="hud-stat" id="hud-score">Score: 0</span>
+            <span class="hud-stat" id="hud-collectibles">Orbs: 0/0</span>
+          </div>
+          <div class="hud-group">
+            <span id="hud-dimension" class="hud-dim-badge solid">SOLID</span>
+            <button id="btn-pause" class="btn-bevel btn-sm">Pause (ESC)</button>
+          </div>
+        </div>
+
+        <div class="canvas-frame">
+          <canvas id="game-canvas" width="960" height="540"></canvas>
+        </div>
+
+        <div class="touch-controls">
+          <div class="touch-pad">
+            <button class="touch-btn" data-key="ArrowLeft">◀</button>
+            <button class="touch-btn" data-key="ArrowRight">▶</button>
+          </div>
+          <div class="touch-pad">
+            <button class="touch-btn" data-key="KeyE">E</button>
+            <button class="touch-btn" data-key="Space">▲</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- STORY INTRO MODAL -->
+  <div id="modal-story" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2>The Rift Awakens</h2>
+      <p>The Five Dimension Cores have shattered across the universe. Only <strong>Zyro</strong>, wielding Solid and Ghost forms, can cross the barriers and restore balance.</p>
+      <button id="btn-begin-adventure" class="btn-bevel btn-start">Enter Awakening Forest</button>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="modal-auth" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2>Player Account</h2>
+      <div id="auth-message" class="status-banner hidden"></div>
+      <div class="form-field">
+        <label for="auth-username">Username</label>
+        <input id="auth-username" type="text" placeholder="zyro_keeper" />
+      </div>
+      <div class="form-field">
+        <label for="auth-email">Email</label>
+        <input id="auth-email" type="email" placeholder="zyro@example.com" />
+      </div>
+      <div class="form-field">
+        <label for="auth-password">Password</label>
+        <input id="auth-password" type="password" placeholder="••••••" />
+      </div>
+      <div class="menu-buttons">
+        <button id="btn-login-submit" class="btn-bevel btn-start">Login</button>
+        <button id="btn-register-submit" class="btn-bevel">Register</button>
+      </div>
+      <button id="btn-close-auth" class="btn-bevel">Continue as Guest</button>
+    </div>
+  </div>
+
+  <!-- PAUSE MODAL -->
+  <div id="modal-pause" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2>Game Paused</h2>
+      <button id="btn-resume" class="btn-bevel btn-start">Resume</button>
+      <button id="btn-restart-phase" class="btn-bevel">Restart Phase</button>
+      <button id="btn-exit-menu" class="btn-bevel btn-exit">Main Menu</button>
+    </div>
+  </div>
+
+  <!-- PHASE COMPLETE MODAL -->
+  <div id="modal-complete" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2>Level Complete!</h2>
+      <p id="complete-summary" class="hero-desc"></p>
+      <button id="btn-next-phase" class="btn-bevel btn-start">Continue</button>
+      <button id="btn-complete-menu" class="btn-bevel">Main Menu</button>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY / SETTINGS / CREDITS MODALS -->
+  <div id="modal-howto" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2>How to Play</h2>
+      <p><strong>A / D or Arrows:</strong> Move • <strong>Space:</strong> Jump</p>
+      <p><strong>E:</strong> Switch Solid / Ghost • <strong>Shift:</strong> Dash • <strong>ESC:</strong> Pause</p>
+      <button id="btn-close-howto" class="btn-bevel btn-start">Got It</button>
+    </div>
+  </div>
+
+  <div id="modal-settings" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2>Settings</h2>
+      <p>Sound Effects: <strong id="settings-sound-label">ON</strong></p>
+      <button id="btn-close-settings" class="btn-bevel btn-start">Close</button>
+    </div>
+  </div>
+
+  <div id="modal-credits" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2>Credits</h2>
+      <p><strong>PHASE PLATFORM – THE LOST DIMENSIONS (G0039)</strong><br />Built with HTML5 Canvas, Vanilla JS, Node.js &amp; MongoDB Atlas.</p>
+      <button id="btn-close-credits" class="btn-bevel btn-start">Close</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/scripts/main.js"></script>
+</body>
+</html>

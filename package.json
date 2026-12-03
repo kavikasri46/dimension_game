@@ -1,0 +1,25 @@
+{
+  "name": "phase-platform-the-lost-dimensions",
+  "version": "1.0.0",
+  "description": "G0039 - Phase Platform: The Lost Dimensions - 2D Side-Scrolling Puzzle Platformer with Solid/Ghost Dimension Switching",
+  "main": "backend/api/health.js",
+  "scripts": {
+    "dev": "node backend/server/devServer.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "platformer",
+    "html5-canvas",
+    "vercel",
+    "mongodb",
+    "game"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5"
+  }
+}
+
